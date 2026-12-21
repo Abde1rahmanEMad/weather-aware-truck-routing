@@ -33,7 +33,7 @@ def test_full_tie_uses_the_id():
 def test_explanation_uses_first_difference():
     routes = rank([ranked("A", [SEVERE, LOW], 10), ranked("B", [HIGH, LOW], 90)])
     assert explain(routes) == (
-        "Route B is recommended: lower severe miles than Route A (0.0 vs 25.0)."
+        "Route B is recommended: fewer severe miles than Route A (0.0 vs 25.0)."
     )
 
 

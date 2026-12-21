@@ -13,13 +13,13 @@ class RankedRoute:
     summary: RouteSummary
 
 
-# Compared in this order, lower is better: (name, how to read it, how to print it)
+# Compared in this order, lower is better: (wording, how to read it, how to print it)
 CRITERIA = (
-    ("no-travel checkpoints", lambda r: r.summary.no_travel_count, "{:.0f}"),
-    ("severe miles", lambda r: r.summary.severe_miles, "{:.1f}"),
-    ("high-risk miles", lambda r: r.summary.high_miles, "{:.1f}"),
-    ("average risk", lambda r: r.summary.average_risk, "{:.2f}"),
-    ("driving minutes", lambda r: round(r.route.duration_minutes), "{:.0f}"),
+    ("fewer no-travel checkpoints", lambda r: r.summary.no_travel_count, "{:.0f}"),
+    ("fewer severe miles", lambda r: r.summary.severe_miles, "{:.1f}"),
+    ("fewer high-risk miles", lambda r: r.summary.high_miles, "{:.1f}"),
+    ("lower average risk", lambda r: r.summary.average_risk, "{:.2f}"),
+    ("fewer driving minutes", lambda r: round(r.route.duration_minutes), "{:.0f}"),
 )
 
 
@@ -47,5 +47,5 @@ def explain(ranked: Sequence[RankedRoute]) -> str:
         a, b = read(best), read(second)
         if a != b:
             other = second.route.id
-            return f"{start}: lower {name} than Route {other} ({fmt.format(a)} vs {fmt.format(b)})."
+            return f"{start}: {name} than Route {other} ({fmt.format(a)} vs {fmt.format(b)})."
     return f"{start}: it ties with Route {second.route.id} on every measure."

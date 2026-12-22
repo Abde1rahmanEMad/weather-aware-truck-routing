@@ -23,6 +23,7 @@ class TripSerializer(serializers.Serializer):
     load_lb = serializers.FloatField(min_value=0, max_value=200_000)
     interval_miles = serializers.ChoiceField(choices=[10, 25, 50], default=25)
     scenario = serializers.ChoiceField(choices=["live", "storm"], default="live")
+    storm_start = serializers.DateTimeField(required=False)
 
     def validate_departure(self, value):
         now = timezone.now()
@@ -97,6 +98,15 @@ def plan_json(plan: Plan) -> dict:
         "all_blocked": all(p.ranked.summary.blocked for p in plan.routes),
         "explanation": plan.explanation,
         "routes": [route_json(p) for p in plan.routes],
+        "departures": [
+            {
+                "departure": option.departure.isoformat(),
+                "route_id": option.route_id,
+                "level": int(option.level),
+            }
+            for option in plan.departures
+        ],
+        "best_departure": plan.best_departure,
         "heatmap": {
             "start": plan.heatmap_start.isoformat(),
             "points": [{"position": point_json(h.point), "levels": h.levels} for h in plan.heatmap],

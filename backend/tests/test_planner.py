@@ -1,8 +1,11 @@
+from datetime import timedelta
+
 import pytest
 
+from routing.domain.models import Weather
 from routing.errors import ForecastUnavailableError
 from routing.planner import Planner
-from routing.providers.fakes import FakeRouting
+from routing.providers.fakes import FakeRouting, hours_between
 from tests.worked_example import DEPARTURE, ExampleWeather, make_routes, make_trip
 
 
@@ -34,6 +37,29 @@ def test_checkpoints_segments_and_heatmap_line_up():
     assert sum(c.owned_miles for c in best.checkpoints) == pytest.approx(600)
     assert result.heatmap_start == DEPARTURE
     assert all(len(h.levels) == 49 for h in result.heatmap)
+
+
+def test_waiting_is_suggested_when_the_storm_passes():
+    class MorningStorm(ExampleWeather):
+        """55 mph everywhere until 5 hours after departure, then calm."""
+
+        def forecast(self, points, start, end):
+            storm_end = start + timedelta(hours=5)
+            return {
+                p: {h: Weather(55 if h < storm_end else 5, 0, 0) for h in hours_between(start, end)}
+                for p in points
+            }
+
+    result = Planner(FakeRouting(make_routes()), MorningStorm()).plan(make_trip(25_000))
+    levels = [option.level for option in result.departures]
+    assert levels == [4, 4, 0, 0, 0, 0, 0, 0, 0]
+    assert result.best_departure == 2
+    assert result.departures[2].departure == DEPARTURE + timedelta(hours=6)
+
+
+def test_leaving_as_planned_wins_ties():
+    result, _, _ = plan(25_000)
+    assert result.best_departure == 0
 
 
 def test_missing_forecast_is_a_clear_error():

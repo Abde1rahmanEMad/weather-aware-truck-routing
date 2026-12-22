@@ -14,6 +14,7 @@ class RouteSummary:
     high_miles: float
     average_risk: float  # 0 to 4, weighted by miles
     worst_index: int
+    worst_level: RiskLevel
 
     @property
     def blocked(self) -> bool:
@@ -25,6 +26,7 @@ def summarize(checkpoints: Sequence[Checkpoint]) -> RouteSummary:
     for checkpoint in checkpoints:
         miles[checkpoint.level] += checkpoint.owned_miles
 
+    worst_index = max(range(len(checkpoints)), key=lambda i: checkpoints[i].level)
     total = sum(miles)
     weighted = sum(level * level_miles for level, level_miles in enumerate(miles))
     return RouteSummary(
@@ -33,5 +35,6 @@ def summarize(checkpoints: Sequence[Checkpoint]) -> RouteSummary:
         severe_miles=round(miles[RiskLevel.SEVERE] + miles[RiskLevel.NO_TRAVEL], 1),
         high_miles=round(miles[RiskLevel.HIGH], 1),
         average_risk=round(weighted / total, 4) if total else 0.0,
-        worst_index=max(range(len(checkpoints)), key=lambda i: checkpoints[i].level),
+        worst_index=worst_index,
+        worst_level=checkpoints[worst_index].level,
     )

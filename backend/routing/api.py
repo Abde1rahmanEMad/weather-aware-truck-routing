@@ -1,5 +1,7 @@
 """HTTP layer: read the request, call the planner, return JSON."""
 
+from datetime import datetime
+
 from django.conf import settings
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -14,9 +16,9 @@ from .providers.open_meteo import OpenMeteoWeather
 from .serializers import TripSerializer, plan_json
 
 
-def make_planner(scenario: str) -> Planner:
+def make_planner(scenario: str, storm_start: datetime | None) -> Planner:
     routing = MapboxRouting(settings.MAPBOX_TOKEN) if settings.MAPBOX_TOKEN else OsrmRouting()
-    weather = ScenarioWeather() if scenario == "storm" else OpenMeteoWeather()
+    weather = ScenarioWeather(storm_start) if scenario == "storm" else OpenMeteoWeather()
     return Planner(routing, weather)
 
 
@@ -31,7 +33,8 @@ class PlanView(APIView):
     def post(self, request):
         serializer = TripSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        planner = make_planner(serializer.validated_data["scenario"])
+        data = serializer.validated_data
+        planner = make_planner(data["scenario"], data.get("storm_start"))
         return Response(plan_json(planner.plan(serializer.to_trip())))
 
 

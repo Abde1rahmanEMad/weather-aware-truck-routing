@@ -29,7 +29,7 @@ def post(**changes):
 @pytest.fixture(autouse=True)
 def fake_planner(monkeypatch):
     planner = Planner(FakeRouting(make_routes()), ScenarioWeather())
-    monkeypatch.setattr("routing.api.make_planner", lambda scenario: planner)
+    monkeypatch.setattr("routing.api.make_planner", lambda *args: planner)
 
 
 def test_health():
@@ -44,6 +44,8 @@ def test_plan_returns_everything_the_page_needs():
     assert data["recommended_id"] == data["routes"][0]["id"]
     assert len(data["routes"]) == 3
     assert len(data["heatmap"]["points"][0]["levels"]) == 49
+    assert len(data["departures"]) == 9
+    assert data["best_departure"] in range(9)
     route = data["routes"][0]
     assert len(route["segments"]) == len(route["checkpoints"]) - 1
     assert route["segments"][0][0] == route["checkpoints"][0]["position"]

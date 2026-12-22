@@ -136,6 +136,14 @@ def test_busy_vendor_is_retried_once(vendor):
         OpenMeteoWeather().forecast([DENVER], START, START)
 
 
+def test_storm_keeps_its_own_clock():
+    points = [Point(35, -100), Point(35, -95)]
+    later = START + timedelta(hours=12)
+    first = ScenarioWeather(START).forecast(points, START, later)
+    second = ScenarioWeather(START).forecast(points, later, later)
+    assert first[points[0]][later] == second[points[0]][later]
+
+
 def test_storm_scenario_moves_and_is_labelled():
     storm = ScenarioWeather()
     points = [Point(35, -100), Point(35, -95)]

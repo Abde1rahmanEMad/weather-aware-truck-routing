@@ -1,6 +1,6 @@
 import type { Plan, PlanRequest, Trip } from './types'
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000'
+const API_URL = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000').replace(/\/$/, '')
 const WAIT_MS = 2000
 
 export class ApiError extends Error {

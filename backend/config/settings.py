@@ -4,14 +4,16 @@ import os
 
 
 def env_list(name: str, default: str) -> list[str]:
-    return [item.strip() for item in os.environ.get(name, default).split(",") if item.strip()]
+    """Split on commas. Drops spaces and a trailing slash, which is easy to paste by accident."""
+    items = [item.strip().rstrip("/") for item in os.environ.get(name, default).split(",")]
+    return [item for item in items if item]
 
 
 DEBUG = os.environ.get("DJANGO_DEBUG", "false").lower() == "true"
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "unused: no sessions or signing here")
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:5173")
-MAPBOX_TOKEN = os.environ.get("MAPBOX_TOKEN", "")
+MAPBOX_TOKEN = os.environ.get("MAPBOX_TOKEN", "").strip()
 
 INSTALLED_APPS = ["corsheaders", "rest_framework", "routing"]
 MIDDLEWARE = [

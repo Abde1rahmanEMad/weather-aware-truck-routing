@@ -1,5 +1,7 @@
 # Weather-Aware Truck Routing
 
+[![checks](https://github.com/Abde1rahmanEMad/weather-aware-truck-routing/actions/workflows/checks.yml/badge.svg)](https://github.com/Abde1rahmanEMad/weather-aware-truck-routing/actions/workflows/checks.yml)
+
 Compares truck routes by the weather a driver will meet along the way.
 
 - Up to three routes, ranked by risk, with the reason in one sentence
@@ -39,3 +41,7 @@ npm run dev
 ```
 
 Open http://localhost:5173. Run the tests with `npm test`.
+
+## Put it online
+
+Follow [docs/deploy.md](docs/deploy.md).

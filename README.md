@@ -13,3 +13,15 @@ python manage.py runserver
 ```
 
 Run the tests with `pytest`. Settings are listed in `backend/.env.example`.
+
+## Run the web page
+
+Keep the backend running, then in a second terminal:
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Run the tests with `npm test`.

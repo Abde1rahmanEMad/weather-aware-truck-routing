@@ -2,6 +2,11 @@
 
 Compares truck routes by the weather a driver will meet along the way.
 
+## Start everything (Windows)
+
+Double-click `start.bat`. It installs what is missing, starts the backend in its own window and
+opens the page. To start the two parts by hand, use the steps below.
+
 ## Run the backend
 
 ```

@@ -10,14 +10,14 @@ export function RouteSign({ plan }: { plan: Plan }) {
       aria-label="Recommendation"
       className={`rounded-2xl p-1.5 text-white shadow-xl ${plan.all_blocked ? 'bg-danger' : 'bg-sign'}`}
     >
-      <div className="rounded-xl border-2 border-white px-6 py-5">
-        <h2 className="text-4xl font-extrabold">Route {best.id}</h2>
-        <p className="mt-1 text-xl font-semibold tabular-nums">
+      <div className="rounded-xl border-2 border-white px-5 py-3">
+        <h2 className="text-3xl font-extrabold">Route {best.id}</h2>
+        <p className="text-lg font-semibold tabular-nums">
           {formatMiles(best.distance_miles)}, {formatDuration(best.duration_minutes)}
         </p>
-        <p className="mt-3 max-w-prose">{plan.explanation}</p>
+        <p className="mt-2">{plan.explanation}</p>
         {plan.simulated && (
-          <p className="mt-4 inline-block rounded bg-caution px-2 py-1 text-sm font-bold text-ink">
+          <p className="mt-2 inline-block rounded bg-caution px-2 py-1 text-sm font-bold text-ink">
             Simulated storm, not real weather
           </p>
         )}

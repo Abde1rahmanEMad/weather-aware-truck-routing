@@ -2,6 +2,15 @@
 
 Compares truck routes by the weather a driver will meet along the way.
 
+- Up to three routes, ranked by risk, with the reason in one sentence
+- Every route drawn as a strip: drag along it to see the weather at each checkpoint
+- A 48-hour weather heatmap, with the truck moving along the route
+- The best time to leave in the next 24 hours
+- A made-up storm, clearly labelled, for demos on calm days
+
+Limits: routes are for cars, not trucks (no bridge heights or weight limits), and wind means
+sustained wind, not gusts.
+
 ## Start everything (Windows)
 
 Double-click `start.bat`. It installs what is missing, starts the backend in its own window and

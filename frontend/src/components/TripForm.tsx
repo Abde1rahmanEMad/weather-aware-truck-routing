@@ -1,22 +1,25 @@
 import { useState, type FormEvent } from 'react'
-import { nextHour } from '../format'
-import type { Place, PlanRequest } from '../types'
+import { nextHour, toInputTime } from '../format'
+import type { Place, Trip } from '../types'
 import { Field } from './Field'
 import { PlaceInput } from './PlaceInput'
 
 interface Props {
+  initial: Trip | null
   busy: boolean
   serverErrors: Record<string, string>
-  onSubmit: (request: PlanRequest) => void
+  onSubmit: (trip: Trip) => void
 }
 
-export function TripForm({ busy, serverErrors, onSubmit }: Props) {
-  const [origin, setOrigin] = useState<Place | null>(null)
-  const [destination, setDestination] = useState<Place | null>(null)
-  const [departure, setDeparture] = useState(nextHour)
-  const [load, setLoad] = useState('35000')
-  const [interval, setInterval] = useState('25')
-  const [storm, setStorm] = useState(false)
+export function TripForm({ initial, busy, serverErrors, onSubmit }: Props) {
+  const [origin, setOrigin] = useState<Place | null>(initial?.origin ?? null)
+  const [destination, setDestination] = useState<Place | null>(initial?.destination ?? null)
+  const [departure, setDeparture] = useState(() =>
+    toInputTime(initial ? new Date(initial.departure) : nextHour()),
+  )
+  const [load, setLoad] = useState(String(initial?.load_lb ?? 35000))
+  const [interval, setInterval] = useState(String(initial?.interval_miles ?? 25))
+  const [storm, setStorm] = useState(initial?.storm ?? false)
   const [missing, setMissing] = useState<Record<string, string>>({})
 
   // Only "is it filled in?" is checked here. The real limits live on the server.
@@ -31,12 +34,12 @@ export function TripForm({ busy, serverErrors, onSubmit }: Props) {
     if (!origin || !destination || Object.keys(empty).length) return
 
     onSubmit({
-      origin: { lat: origin.lat, lon: origin.lon },
-      destination: { lat: destination.lat, lon: destination.lon },
+      origin,
+      destination,
       departure: new Date(departure).toISOString(),
       load_lb: Number(load),
       interval_miles: Number(interval),
-      scenario: storm ? 'storm' : 'live',
+      storm,
     })
   }
 
@@ -47,17 +50,19 @@ export function TripForm({ busy, serverErrors, onSubmit }: Props) {
       <PlaceInput
         id="origin"
         label="From"
+        initial={initial?.origin}
         error={origin ? serverErrors.origin : missing.origin}
         onChange={setOrigin}
       />
       <PlaceInput
         id="destination"
         label="To"
+        initial={initial?.destination}
         error={destination ? serverErrors.destination : missing.destination}
         onChange={setDestination}
       />
 
-      <Field id="departure" label="Departure" hint="In your local time" error={errors.departure}>
+      <Field id="departure" label="Leaving" error={errors.departure}>
         <input
           id="departure"
           type="datetime-local"
@@ -101,17 +106,17 @@ export function TripForm({ busy, serverErrors, onSubmit }: Props) {
       <label className="flex items-center gap-2 py-1">
         <input
           type="checkbox"
-          className="size-4 accent-ink"
+          className="size-4 accent-petrol"
           checked={storm}
           onChange={(event) => setStorm(event.target.checked)}
         />
-        Use a simulated storm (demo)
+        Use a made-up storm (demo)
       </label>
 
       <button
         type="submit"
         disabled={busy}
-        className="w-full rounded-md bg-ink px-4 py-3 font-bold text-white hover:bg-asphalt disabled:opacity-60"
+        className="w-full rounded-lg bg-petrol px-4 py-3 text-lg font-bold text-hivis hover:bg-deep disabled:opacity-70"
       >
         {busy ? 'Comparing routes…' : 'Compare routes'}
       </button>

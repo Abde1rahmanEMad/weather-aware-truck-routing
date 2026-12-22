@@ -16,7 +16,7 @@ export function Field({ id, label, hint, error, children }: Props) {
         {label}
       </label>
       {children}
-      <p id={`${id}-note`} className={`mt-1 text-sm ${error ? 'text-danger' : 'text-asphalt'}`}>
+      <p id={`${id}-note`} className={`mt-1 text-sm ${error ? 'text-danger' : 'text-steel'}`}>
         {error ?? hint}
       </p>
     </div>

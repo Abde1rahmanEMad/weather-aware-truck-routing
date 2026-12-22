@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { formatDuration, formatMiles, nextHour } from './format'
+import { formatDuration, formatClock, formatMiles, nextHour, toInputTime } from './format'
 
 test('miles are rounded with a thousands separator', () => {
   expect(formatMiles(1234.6)).toBe('1,235 mi')
@@ -11,5 +11,9 @@ test('duration drops the hours when there are none', () => {
 })
 
 test('next hour can roll into the next year', () => {
-  expect(nextHour(new Date(2026, 11, 31, 23, 20))).toBe('2027-01-01T00:00')
+  expect(toInputTime(nextHour(new Date(2026, 11, 31, 23, 20)))).toBe('2027-01-01T00:00')
+})
+
+test('clock shows the weekday and local time', () => {
+  expect(formatClock(new Date(2026, 11, 22, 4, 30))).toBe('Tue 4:30 AM')
 })

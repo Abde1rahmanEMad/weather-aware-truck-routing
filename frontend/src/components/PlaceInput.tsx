@@ -8,13 +8,14 @@ const TYPING_PAUSE_MS = 300
 interface Props {
   id: string
   label: string
+  initial?: Place
   error?: string
   onChange: (place: Place | null) => void
 }
 
 /** City search box. Typing clears the chosen place, picking a suggestion sets it. */
-export function PlaceInput({ id, label, error, onChange }: Props) {
-  const [text, setText] = useState('')
+export function PlaceInput({ id, label, initial, error, onChange }: Props) {
+  const [text, setText] = useState(initial?.label ?? '')
   const [options, setOptions] = useState<Place[]>([])
   const [active, setActive] = useState(0)
   const [message, setMessage] = useState('')
@@ -96,7 +97,7 @@ export function PlaceInput({ id, label, error, onChange }: Props) {
             id={`${id}-list`}
             role="listbox"
             aria-label={`${label} suggestions`}
-            className="absolute z-10 mt-1 w-full overflow-hidden rounded-md border border-line bg-white shadow-lg"
+            className="absolute z-10 mt-1 w-full overflow-hidden rounded-md border-2 border-petrol bg-white shadow-lg"
           >
             {options.map((place, index) => (
               <li
@@ -104,7 +105,7 @@ export function PlaceInput({ id, label, error, onChange }: Props) {
                 id={`${id}-${index}`}
                 role="option"
                 aria-selected={index === active}
-                className={`cursor-pointer px-3 py-2 ${index === active ? 'bg-concrete' : ''}`}
+                className={`cursor-pointer px-3 py-2 ${index === active ? 'bg-frost' : ''}`}
                 onMouseEnter={() => setActive(index)}
                 onMouseDown={(event) => event.preventDefault()} // keep focus so the click counts
                 onClick={() => pick(place)}

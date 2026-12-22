@@ -1,35 +1,117 @@
 @import 'tailwindcss';
 
-/* Colours and lettering borrowed from US road signs. */
+/* A hi-vis work vest on a petrol-blue night map. Other bright colours only ever mean risk. */
 @theme {
   --font-sans: 'Overpass Variable', sans-serif;
-  --color-ink: #16211d;
-  --color-asphalt: #4a5753;
-  --color-concrete: #e9edeb;
-  --color-line: #c5cdc9;
-  --color-sign: #0b5d3b;
-  --color-caution: #f2b100;
-  --color-danger: #b3261e;
+  --font-sign: 'Big Shoulders Variable', 'Overpass Variable', sans-serif;
+  --color-deep: #062831;
+  --color-petrol: #0b3c49;
+  --color-steel: #3f6872;
+  --color-mist: #a9cbca;
+  --color-frost: #e4efec;
+  --color-hivis: #d8f24b;
+  --color-danger: #b3241a;
 }
 
 @layer base {
+  aside {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-mist) transparent;
+  }
   body {
-    @apply bg-concrete text-ink;
+    @apply bg-frost text-deep;
   }
   button:not(:disabled) {
     cursor: pointer;
   }
   :focus-visible {
-    outline: 3px solid var(--color-caution);
-    outline-offset: 1px;
+    outline: 3px solid var(--color-hivis);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px var(--color-deep);
   }
 }
 
 @layer components {
   .input {
-    @apply w-full rounded-md border border-asphalt bg-white px-3 py-2;
+    @apply w-full rounded-lg border-2 border-mist bg-white px-3 py-2 hover:border-steel;
+  }
+  .input:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: var(--color-petrol);
   }
   .input[aria-invalid='true'] {
-    @apply border-danger;
+    border-color: var(--color-danger);
+  }
+
+  /* Reflective tape across the header, as on a safety vest. */
+  .tape {
+    height: 14px;
+    background: linear-gradient(
+      var(--color-hivis) 0 4px,
+      #cfdcda 4px 10px,
+      var(--color-hivis) 10px 14px
+    );
+  }
+
+  /* An invisible slider on top of a drawing: drag, click and arrow keys for free. */
+  .scrub {
+    @apply absolute inset-x-0 -inset-y-1 cursor-pointer appearance-none bg-transparent;
+  }
+  .scrub::-webkit-slider-thumb {
+    appearance: none;
+    width: 8px;
+    height: 40px;
+    border-radius: 4px;
+    border: 2px solid var(--color-deep);
+    background: white;
+  }
+  .scrub::-moz-range-thumb {
+    width: 4px;
+    height: 36px;
+    border-radius: 4px;
+    border: 2px solid var(--color-deep);
+    background: white;
+  }
+
+  .route-badge {
+    @apply grid size-8 place-items-center rounded-full border-2 border-deep bg-mist font-sign text-lg font-extrabold text-deep;
+  }
+  .route-badge[aria-pressed='true'] {
+    @apply size-10 bg-hivis text-2xl;
+  }
+  .truck {
+    @apply grid size-9 place-items-center rounded-full border-2 border-deep bg-white text-deep;
+    box-shadow: 0 0 0 5px rgb(255 255 255 / 0.3);
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+@layer components {
+  /* The time slider. The lit part of the track is when the truck is driving. */
+  .timeline {
+    @apply h-3 w-full cursor-pointer appearance-none rounded-full;
+    background: linear-gradient(
+      to right,
+      var(--color-steel) var(--from),
+      var(--color-hivis) var(--from) var(--to),
+      var(--color-steel) var(--to)
+    );
+  }
+  .timeline::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 30px;
+    border-radius: 6px;
+    border: 3px solid var(--color-deep);
+    background: white;
+  }
+  .timeline::-moz-range-thumb {
+    width: 10px;
+    height: 24px;
+    border-radius: 6px;
+    border: 3px solid var(--color-deep);
+    background: white;
   }
 }

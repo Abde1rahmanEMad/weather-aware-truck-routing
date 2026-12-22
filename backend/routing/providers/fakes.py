@@ -23,7 +23,7 @@ class FakeRouting:
 
 
 class ScenarioWeather:
-    """A made-up storm that crosses the trip from west to east during 48 hours."""
+    """A made-up storm that crosses the trip from west to east in 24 hours."""
 
     simulated = True
 

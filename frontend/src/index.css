@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+/* Colours and lettering borrowed from US road signs. */
+@theme {
+  --font-sans: 'Overpass Variable', sans-serif;
+  --color-ink: #16211d;
+  --color-asphalt: #4a5753;
+  --color-concrete: #e9edeb;
+  --color-line: #c5cdc9;
+  --color-sign: #0b5d3b;
+  --color-caution: #f2b100;
+  --color-danger: #b3261e;
+}
+
+@layer base {
+  body {
+    @apply bg-concrete text-ink;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-caution);
+    outline-offset: 1px;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-md border border-asphalt bg-white px-3 py-2;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-danger;
+  }
+}

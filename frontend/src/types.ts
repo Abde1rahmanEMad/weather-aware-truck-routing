@@ -12,6 +12,18 @@ export interface Place {
   lon: number
 }
 
+/** What the driver asked for. The form edits it, and the results show it. */
+export interface Trip {
+  origin: Place
+  destination: Place
+  departure: string
+  load_lb: number
+  interval_miles: number
+  storm: boolean
+  /** Keeps the demo storm in place when the driver tries a later departure. */
+  storm_start?: string
+}
+
 export interface PlanRequest {
   origin: { lat: number; lon: number }
   destination: { lat: number; lon: number }
@@ -19,6 +31,7 @@ export interface PlanRequest {
   load_lb: number
   interval_miles: number
   scenario: 'live' | 'storm'
+  storm_start?: string
 }
 
 export interface Checkpoint {
@@ -57,6 +70,8 @@ export interface Plan {
   all_blocked: boolean
   explanation: string
   routes: PlannedRoute[]
+  departures: { departure: string; route_id: string; level: RiskLevel }[]
+  best_departure: number
   heatmap: {
     start: string
     points: { position: Position; levels: RiskLevel[] }[]
